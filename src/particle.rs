@@ -236,7 +236,11 @@ impl Particle {
         self.pos_old.z = self.pos.z;
 
         //In order to keep average denisty constant, must add back previous asymptotic deflection
-        let distance_traveled = mfp + self.asymptotic_deflection - asymptotic_deflection;
+        let distance_traveled = if mfp + self.asymptotic_deflection - asymptotic_deflection > 0. {
+            mfp + self.asymptotic_deflection - asymptotic_deflection
+        } else {
+            0.
+        };
 
         //dir has been updated, so use previous direction to advance in space
         self.pos.x += self.dir_old.x*distance_traveled;

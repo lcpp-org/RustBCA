@@ -412,7 +412,9 @@ pub fn surface_binding_energy<T: Geometry>(particle_1: &mut particle::Particle, 
                 particle_1.dir.y = -2.*(costheta)*dy/mag + cosy;
                 particle_1.dir.z = -2.*(costheta)*dz/mag + cosz;
                 particle_1.backreflected = true;
+
             }
+            particle_1.dir_old = particle_1.dir;
         }
     }
 }
