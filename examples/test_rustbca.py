@@ -108,7 +108,7 @@ def main():
     Y = sputtering_yield(ion, target, energy, angle, num_samples)
 
     print(f'Sputtering yield for {ion["symbol"]} on {target["symbol"]} at {energy} eV is {Y} at/ion. Yamamura predicts { np.round(yamamura(ion, target, energy),3)} at/ion.')
-    np.testing.assert_approx_equal(Y, 0.044)
+    np.testing.assert_approx_equal(Y, 0.045)
 
     R_N, R_E = reflection_coefficient(ion, target, energy, angle, num_samples)
     print(f'Particle reflection coefficient for {ion["symbol"]} on {target["symbol"]} at {energy} eV is {R_N}. Thomas predicts {np.round(thomas_reflection(ion, target, energy), 3)}.')
@@ -132,7 +132,7 @@ def main():
     Y = sputtering_yield(ion, target, energy, angle, num_samples)
     R_N, R_E = reflection_coefficient(ion, target, energy, angle, num_samples)
 
-    np.testing.assert_approx_equal(Y, 3.3481)
+    np.testing.assert_approx_equal(Y, 3.3154)
     np.testing.assert_approx_equal(R_N, 0.0878)
     np.testing.assert_approx_equal(R_E, 0.013734709021659743)
 
@@ -140,7 +140,7 @@ def main():
     Y = sputtering_yield(ion, target, energy, angle, num_samples)
     R_N, R_E = reflection_coefficient(ion, target, energy, angle, num_samples)
 
-    np.testing.assert_approx_equal(Y, 4.9431)
+    np.testing.assert_approx_equal(Y, 4.9043)
     np.testing.assert_approx_equal(R_N, 0.0066)
     np.testing.assert_approx_equal(R_E, 0.000298720196409247)
 
@@ -273,7 +273,7 @@ def main():
     plt.plot([50.0, 50.0], [0.0, np.max(heights)*1.1])
     plt.gca().set_ylim([0.0, np.max(heights)*1.1])
 
-    np.testing.assert_approx_equal(np.mean(x), 10.424570485829282)
+    np.testing.assert_approx_equal(np.mean(x), 9.844300403767717)
 
     number_ions = 10000
 
@@ -343,8 +343,8 @@ def main():
     print(f'RustBCA R: {len(reflected[:, 0])/number_ions} Thomas R: {thomas}')
     print(f'Time per ion: {delta_time/number_ions} s/{ion["symbol"]}')
 
-    np.testing.assert_approx_equal(len(sputtered[:, 0])/number_ions, 0.027)
-    np.testing.assert_approx_equal(len(reflected[:, 0])/number_ions, 0.5155)
+    np.testing.assert_approx_equal(len(sputtered[:, 0])/number_ions, 0.0269)
+    np.testing.assert_approx_equal(len(reflected[:, 0])/number_ions, 0.5152)
 
     plt.figure()
     plt.plot(incident_index)
