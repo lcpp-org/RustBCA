@@ -198,7 +198,7 @@ impl Geometry for Mesh1D {
                 }
             }
             panic!("Geometry error: method inside() is returning true for points outside all layers. Check geometry.")
-        } else if x < self.top {
+        } else if x <= self.top {
             &self.layers[0].densities
         } else {
             &self.layers[self.layers.len() - 1].densities

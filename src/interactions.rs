@@ -164,7 +164,7 @@ pub fn scaling_function(r: f64, a: f64, interaction_potential: InteractionPotent
             1./(1. + (r/a).powi(2))
         },
         InteractionPotential::LENNARD_JONES_12_6{sigma, ..} => {
-            1./(1. + (r/sigma).powi(11))
+            1./(1. + (r/sigma).powi(12))
         },
         InteractionPotential::LENNARD_JONES_65_6{sigma, ..} => {
             1./(1. + (r/sigma).powi(6))
