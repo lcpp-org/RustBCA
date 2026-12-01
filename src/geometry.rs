@@ -65,7 +65,7 @@ impl Geometry for Mesh0D {
 
         let densities: Vec<f64> = input.densities.iter().map(|element| element/(length_unit).powi(3)).collect();
         assert!(!densities.is_empty(), "Input Error: density list empty.");
-        
+
         let total_density: f64 = densities.iter().sum();
         assert!(total_density < MAX_DENSITY, "Input Error: total density {}/m^3 exceeds realistic values; check values or units.", total_density);
 
@@ -155,7 +155,7 @@ impl Geometry for Mesh1D {
         let densities: Vec<Vec<f64>> = geometry_input.densities
             .iter()
             .map( |row| row.iter().map(|element| element/(length_unit).powi(3)).collect() ).collect();
-    
+
 
         //Assert all layer density lists are equal length
         assert!(
@@ -212,7 +212,7 @@ impl Geometry for Mesh1D {
                 }
             }
             panic!("Geometry error: method inside() is returning true for points outside all layers. Check geometry.")
-        } else if x < self.top {
+        } else if x <= self.top {
             self.layers[0].electronic_stopping_correction_factor
         } else {
             self.layers[self.layers.len() - 1].electronic_stopping_correction_factor
@@ -226,7 +226,7 @@ impl Geometry for Mesh1D {
                 }
             }
             panic!("Geometry error: method inside() is returning true for points outside all layers. Check geometry.")
-        } else if x < self.top {
+        } else if x <= self.top {
             self.layers[0].densities.iter().sum()
         } else {
             self.layers[self.layers.len() - 1].densities.iter().sum()
@@ -240,7 +240,7 @@ impl Geometry for Mesh1D {
                 }
             }
             panic!("Geometry error: method inside() is returning true for points outside all layers. Check geometry.")
-        } else if x < self.top {
+        } else if x <= self.top {
             &self.layers[0].concentrations
         } else {
             &self.layers[self.layers.len() - 1].concentrations
