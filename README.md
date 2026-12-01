@@ -61,7 +61,7 @@ materials.py is intended to provide example input values only; all input values 
 >>> angle = 0.0 # deg
 >>> energy = 1000.0 # eV
 >>> num_samples = 10000
->>> sputtering_yield(argon, tungsten, energy, angle, num_samples) == 1.0291
+>>> sputtering_yield(argon, tungsten, energy, angle, num_samples) == 1.0447
 True
 >>> R_N, R_E = reflection_coefficient(argon, tungsten, energy, angle, num_samples)
 >>> R_N == 0.3297

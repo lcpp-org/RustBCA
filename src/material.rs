@@ -267,7 +267,7 @@ impl <T: Geometry> Material<T> {
                 ElectronicStoppingMode::INTERPOLATED => {
 
                     let S_high = bethe_bloch_stopping_power_cross_section(Za, *Zb, E, Ma);
-                    
+
                     // ck correction applied only to LS component
                     1./(1./S_high + 1./(S_low*ck))
                 },
@@ -277,11 +277,11 @@ impl <T: Geometry> Material<T> {
                 },
                 ElectronicStoppingMode::INTERPOLATEDPLUS{ci} => {
                     let S_high = bethe_bloch_stopping_power_cross_section(Za, *Zb, E, Ma);
-                    
+
                     // ck correction applied only to LS component
                     (S_high.powf(-ci) + (S_low*ck).powf(-ci)).powf(-1./ci)
                 },
-                
+
             };
             stopping_powers.push(stopping_power);
         }
@@ -378,6 +378,7 @@ pub fn surface_binding_energy<T: Geometry>(particle_1: &mut particle::Particle, 
                 SurfaceBindingModel::ISOTROPIC{..} => particle_1.E += Es,
                 _ => particle::surface_refraction(particle_1, Vector::new(dx/mag, dy/mag, dz/mag), Es)
             }
+            particle_1.dir_old = particle_1.dir;
         }
     }
 
@@ -412,7 +413,9 @@ pub fn surface_binding_energy<T: Geometry>(particle_1: &mut particle::Particle, 
                 particle_1.dir.y = -2.*(costheta)*dy/mag + cosy;
                 particle_1.dir.z = -2.*(costheta)*dz/mag + cosz;
                 particle_1.backreflected = true;
+
             }
+            particle_1.dir_old = particle_1.dir;
         }
     }
 }

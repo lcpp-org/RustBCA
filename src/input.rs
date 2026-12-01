@@ -513,7 +513,7 @@ pub fn process_input_file<T: Geometry>(input: <T as Geometry>::InputFileFormat) 
         "Input error: particle input arrays of unequal length.");
 
     if particle_parameters.interaction_index.len() <= 1 {
-        particle_parameters.interaction_index = vec![0; particle_parameters.Z.len()];
+        particle_parameters.interaction_index = vec![particle_parameters.interaction_index[0]; particle_parameters.Z.len()];
     }
 
     //Check that interaction indices are all within interaction matrices
